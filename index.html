@@ -4,44 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isometric คณะพยาบาลศาสตร์</title>
-<meta name="description" content="โมเดลสามมิติและภาพ Perspective ของอาคารคณะพยาบาลศาสตร์ ชั้น 2 ถึงชั้น 5">
+<meta name="description" content="โมเดลสามมิติ แปลน และภาพ Perspective ของอาคารคณะพยาบาลศาสตร์ ชั้น 2 ถึงชั้น 5">
+<meta name="theme-color" content="#14274a">
 <!-- Only needed with a custom domain: content="account/repository" -->
 <meta name="github-repo" content="">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
 <link href="app.css" rel="stylesheet">
 </head>
 <body>
-<div class="top">
-  <h1>Isometric คณะพยาบาลศาสตร์</h1>
-  <nav role="tablist" aria-label="เลือกชั้น" id="tabs"></nav>
-  <button id="pb" class="line" aria-expanded="false" aria-controls="ed">Perspective</button>
-  <button id="eb" class="main" hidden>แก้ไข</button>
-</div>
-<div id="work">
-  <main id="stage"></main>
-  <aside id="ed" aria-label="ภาพ Perspective" hidden>
-    <div id="edb">
-      <h2 id="ph">Perspective</h2>
-      <div id="own" hidden>
-        <p>โหมดแก้ไข เห็นเฉพาะเจ้าของ <button id="lo">ออกจากระบบ</button></p>
-        <div class="row"><button id="ai" class="line">เพิ่มภาพ</button><button id="am" class="line">เพิ่มมุมจากโมเดล</button></div>
-        <input id="fi" type="file" accept="image/*" hidden>
+<header class="top">
+  <a class="name" href="#overview">คณะพยาบาลศาสตร์</a>
+  <nav id="nav" aria-label="เมนูหลัก">
+    <a href="#overview" data-n="overview">Overview</a>
+    <a href="#model" data-n="model">Isometric View</a>
+    <a href="#plans" data-n="plans">Floor Plans</a>
+    <a href="#gallery" data-n="gallery">Room Gallery</a>
+    <a href="#project" data-n="project">Project Information</a>
+  </nav>
+  <button id="eb" class="gold" hidden>แก้ไข</button>
+</header>
+
+<div id="pages">
+  <main id="overview" class="page" hidden></main>
+
+  <main id="model" class="page" hidden>
+    <h1 class="sr">Isometric View</h1>
+    <div id="stage"></div>
+    <div id="tabs" role="tablist" aria-label="เลือกชั้น" aria-orientation="vertical"></div>
+    <button id="home" hidden>กลับไปที่โมเดลทั้งชั้น</button>
+    <button id="pb" aria-expanded="false" aria-controls="ed">รายชื่อห้อง</button>
+    <aside id="ed" aria-label="ห้องและภาพ Perspective" hidden>
+      <div id="edb">
+        <div id="own" hidden>
+          <h2 id="ph">Perspective</h2>
+          <div class="row"><button id="ai" class="line">เพิ่มภาพ</button><button id="am" class="line">เพิ่มมุมจากโมเดล</button></div>
+          <input id="fi" type="file" accept="image/*" hidden>
+        </div>
+        <div id="pl"></div>
       </div>
-      <div id="pl"></div>
-    </div>
-    <div id="edf" hidden><p id="st" role="status"></p><div class="row"><button id="sv" class="main">บันทึกให้ทุกคนเห็น</button><button id="cx">ปิดโหมดแก้ไข</button></div></div>
-  </aside>
+    </aside>
+    <section id="sheet" aria-label="ภาพ Perspective ของห้อง" hidden></section>
+  </main>
+
+  <main id="plans" class="page" hidden></main>
+  <main id="gallery" class="page" hidden></main>
+  <main id="project" class="page" hidden></main>
+</div>
+
+<div id="edf" hidden>
+  <p id="st" role="status"></p>
+  <button id="pv" class="line" aria-pressed="false">ดูตัวอย่าง</button>
+  <button id="cx">ปิดโหมดแก้ไข</button>
+  <button id="lo">ออกจากระบบ</button>
+  <button id="sv" class="gold">บันทึกให้ทุกคนเห็น</button>
 </div>
 <div id="toast" role="status" hidden></div>
+
+<dialog id="box" aria-label="ดูภาพเต็มจอ"></dialog>
 <dialog id="lg" aria-labelledby="lgh">
   <form id="lf">
     <h2 id="lgh">เข้าสู่ระบบเจ้าของเว็บ</h2>
-    <p>ใส่รหัส (token) จาก GitHub ของคุณ รหัสเก็บไว้ในเบราว์เซอร์นี้และส่งไปที่ GitHub เท่านั้น</p>
-    <input id="tk" type="password" aria-label="รหัสจาก GitHub" autocomplete="off" spellcheck="false" required>
-    <label class="ck"><input id="rm" type="checkbox" checked> จำไว้ในเครื่องนี้ (อย่าเลือกถ้าเป็นเครื่องสาธารณะ)</label>
-    <p id="le" class="del" role="alert"></p>
-    <div class="row"><button class="main" id="lb">เข้าสู่ระบบ</button><button type="button" id="lx">ยกเลิก</button></div>
+    <p>ใส่รหัส (token) ที่สร้างจาก GitHub ซึ่งขึ้นต้นด้วย <b>github_pat_</b> ไม่ใช่รหัสผ่าน GitHub</p>
+    <input id="tk" type="password" aria-label="รหัสจาก GitHub" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
+    <label class="ck"><input id="sh" type="checkbox"> แสดงรหัสที่วาง</label>
+    <label class="ck"><input id="rm" type="checkbox"> จำไว้ในเครื่องนี้ โดยเก็บแบบเข้ารหัส (อย่าเลือกถ้าเป็นเครื่องสาธารณะ)</label>
+    <p id="le" class="bad" role="alert"></p>
+    <div class="row"><button class="gold" id="lb">เข้าสู่ระบบ</button><button type="button" id="lx">ยกเลิก</button></div>
+    <p><a href="https://github.com/settings/personal-access-tokens/new?name=isometric-edit&contents=write" target="_blank" rel="noopener">ยังไม่มีรหัส สร้างที่ GitHub</a></p>
   </form>
 </dialog>
 <script src="app.js"></script>
