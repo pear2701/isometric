@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isometric คณะพยาบาลศาสตร์</title>
+<meta name="description" content="โมเดลสามมิติและภาพ Perspective ของอาคารคณะพยาบาลศาสตร์ ชั้น 2 ถึงชั้น 5">
+<!-- Only needed with a custom domain: content="account/repository" -->
+<meta name="github-repo" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link href="app.css" rel="stylesheet">
+</head>
+<body>
+<div class="top">
+  <h1>Isometric คณะพยาบาลศาสตร์</h1>
+  <nav role="tablist" aria-label="เลือกชั้น" id="tabs"></nav>
+  <button id="pb" class="line" aria-expanded="false" aria-controls="ed">Perspective</button>
+  <button id="eb" class="main" hidden>แก้ไข</button>
+</div>
+<div id="work">
+  <main id="stage"></main>
+  <aside id="ed" aria-label="ภาพ Perspective" hidden>
+    <div id="edb">
+      <h2 id="ph">Perspective</h2>
+      <div id="own" hidden>
+        <p>โหมดแก้ไข เห็นเฉพาะเจ้าของ <button id="lo">ออกจากระบบ</button></p>
+        <div class="row"><button id="ai" class="line">เพิ่มภาพ</button><button id="am" class="line">เพิ่มมุมจากโมเดล</button></div>
+        <input id="fi" type="file" accept="image/*" hidden>
+      </div>
+      <div id="pl"></div>
+    </div>
+    <div id="edf" hidden><p id="st" role="status"></p><div class="row"><button id="sv" class="main">บันทึกให้ทุกคนเห็น</button><button id="cx">ปิดโหมดแก้ไข</button></div></div>
+  </aside>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="lg" aria-labelledby="lgh">
+  <form id="lf">
+    <h2 id="lgh">เข้าสู่ระบบเจ้าของเว็บ</h2>
+    <p>ใส่รหัส (token) จาก GitHub ของคุณ รหัสเก็บไว้ในเบราว์เซอร์นี้และส่งไปที่ GitHub เท่านั้น</p>
+    <input id="tk" type="password" aria-label="รหัสจาก GitHub" autocomplete="off" spellcheck="false" required>
+    <label class="ck"><input id="rm" type="checkbox" checked> จำไว้ในเครื่องนี้ (อย่าเลือกถ้าเป็นเครื่องสาธารณะ)</label>
+    <p id="le" class="del" role="alert"></p>
+    <div class="row"><button class="main" id="lb">เข้าสู่ระบบ</button><button type="button" id="lx">ยกเลิก</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
